@@ -1,0 +1,26 @@
+<h2>Danh sách đơn thuốc</h2>
+
+<form action="/prescriptions/search">
+    <input name="patientId" placeholder="Nhập mã bệnh nhân">
+    <button>Tìm</button>
+</form>
+
+<a href="/prescriptions/create">+ Thêm</a>
+
+<table border="1">
+    <tr>
+        <th>ID</th>
+        <th>Chi tiết</th>
+    </tr>
+
+    <tr th:each="p : ${list}">
+        <td th:text="${p.id}"></td>
+        <td>
+            <ul>
+                <li th:each="d : ${p.details}"
+                    th:text="${d.medicine.name} + ' - ' + ${d.quantity}">
+                </li>
+            </ul>
+        </td>
+    </tr>
+</table>
